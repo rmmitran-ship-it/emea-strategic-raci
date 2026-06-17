@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMEA — Strategic Collaboration & Delivery RACI</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f7f6f3; padding: 36px 32px 48px;
+    color: #1a1a1a; min-width: 980px;
+  }
+  .page-label { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #999; margin-bottom: 4px; }
+  .page-heading { font-size: 22px; font-weight: 800; color: #111; margin-bottom: 5px; }
+  .page-sub { font-size: 13px; color: #666; margin-bottom: 32px; }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .section-pill {
+    font-size: 9px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    border-radius: 4px; padding: 3px 10px;
+  }
+  .pill-strategy { background: #16162a; color: #7b8ff8; }
+  .pill-delivery { background: #eef0ff; color: #7b8ff8; border: 1px solid #c8cef8; }
+  .section-title { font-size: 16px; font-weight: 800; color: #111; }
+  .section-sub { font-size: 12px; color: #888; margin-bottom: 20px; }
+
+  /* ── STRATEGIC WORKSTREAMS ── */
+  .workstream {
+    background: #fff; border-radius: 12px; border: 1.5px solid #e5e5e5;
+    margin-bottom: 12px; overflow: hidden;
+  }
+  .ws-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-bottom: 1px solid #f0f0f0;
+    background: #fafafe;
+  }
+  .ws-num {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: #16162a; color: #7b8ff8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; flex-shrink: 0;
+  }
+  .ws-title { font-size: 14px; font-weight: 800; color: #111; }
+  .ws-trigger { font-size: 11px; color: #999; margin-top: 2px; }
+
+  .ws-body {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;
+  }
+  .ws-col {
+    padding: 14px 16px; border-right: 1px solid #f0f0f0;
+  }
+  .ws-col:last-child { border-right: none; }
+  .ws-col-title {
+    font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #bbb; margin-bottom: 10px;
+  }
+
+  /* departments */
+  .dept-row {
+    display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;
+  }
+  .dept-name {
+    font-size: 11px; font-weight: 700; color: #444; min-width: 100px; padding-top: 1px;
+  }
+  .dept-name.you { color: #7b8ff8; }
+
+  /* activity items */
+  .act-li {
+    font-size: 11px; color: #666; padding-left: 10px; position: relative;
+    line-height: 1.45; margin-bottom: 4px;
+  }
+  .act-li::before { content: '·'; position: absolute; left: 0; color: #7b8ff8; font-weight: 900; }
+
+  /* deliverables */
+  .del-item {
+    display: flex; align-items: flex-start; gap: 7px; margin-bottom: 6px;
+  }
+  .del-icon {
+    width: 18px; height: 18px; border-radius: 4px; background: #eef0ff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; flex-shrink: 0; margin-top: 1px;
+  }
+  .del-text { font-size: 11px; color: #555; line-height: 1.4; }
+  .del-owner {
+    font-size: 9px; font-weight: 700; color: #bbb; margin-top: 1px;
+  }
+  .del-owner.you { color: #7b8ff8; }
+
+  /* RACI mini badges */
+  .b { display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 4px; font-size: 9px; font-weight: 800;
+    min-width: 20px; height: 18px; padding: 0 5px; flex-shrink: 0; margin-top: 1px; }
+  .bAR { background: #16162a; color: #7b8ff8; border: 1px solid #7b8ff8; }
+  .bA  { background: #16162a; color: #7b8ff8; }
+  .bR  { background: #7b8ff8; color: #fff; }
+  .bC  { background: transparent; color: #7b8ff8; border: 1px solid #c8cef8; }
+  .bI  { background: #f5f5f5; color: #bbb; border: 1px solid #eee; }
+
+  /* divider */
+  .divider {
+    border: none; border-top: 2px dashed #d0d0d0; margin: 28px 0;
+  }
+
+  /* ── DELIVERY TEAM ── */
+  .team-grid { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+
+  .team-card {
+    flex: 1; min-width: 160px; background: #fff; border-radius: 10px;
+    border: 1.5px solid #e5e5e5; padding: 13px 13px 11px;
+  }
+  .tc-num { font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #bbb; margin-bottom: 4px; }
+  .tc-title { font-size: 12px; font-weight: 800; color: #111; margin-bottom: 6px; line-height: 1.35; }
+  .tc-del-title { font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #7b8ff8; margin-bottom: 6px; }
+  .tc-del-li {
+    font-size: 10px; color: #666; padding-left: 9px; position: relative;
+    line-height: 1.4; margin-bottom: 3px;
+  }
+  .tc-del-li::before { content: '·'; position: absolute; left: 0; color: #bbb; font-weight: 900; }
+
+  /* RACI table */
+  table {
+    width: 100%; border-collapse: collapse; background: #fff;
+    border-radius: 12px; overflow: hidden; border: 1.5px solid #e5e5e5; font-size: 11px;
+  }
+  thead tr { background: #16162a; }
+  thead th {
+    padding: 10px 10px; text-align: center;
+    font-size: 9px; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #666;
+    border-right: 1px solid rgba(255,255,255,.06);
+  }
+  thead th:first-child { text-align: left; color: #555; width: 26%; }
+  thead th.you-col { color: #7b8ff8; }
+  thead th:last-child { border-right: none; }
+
+  tr.section-row td {
+    background: #f2f2f5; padding: 6px 12px;
+    font-size: 9px; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #7b8ff8;
+    border-top: 1.5px solid #e5e5e5;
+  }
+  tr.act-row td {
+    padding: 9px 10px; border-bottom: 1px solid #f2f2f2;
+    border-right: 1px solid #f2f2f2; vertical-align: middle;
+  }
+  tr.act-row td:first-child { font-weight: 600; color: #333; text-align: left; line-height: 1.4; }
+  tr.act-row td:not(:first-child) { text-align: center; }
+  tr.act-row:last-child td { border-bottom: none; }
+  tr.act-row td:last-child { border-right: none; }
+
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 4px; font-size: 10px; font-weight: 800;
+    min-width: 22px; height: 22px; padding: 0 5px;
+  }
+  .A  { background: #16162a; color: #7b8ff8; }
+  .R  { background: #7b8ff8; color: #fff; }
+  .AR { background: #16162a; color: #7b8ff8; border: 1.5px solid #7b8ff8; }
+  .C  { background: transparent; color: #7b8ff8; border: 1.5px solid #c8cef8; }
+  .I  { background: #f5f5f5; color: #ccc; border: 1px solid #eee; }
+
+  .legend {
+    margin-top: 14px; display: flex; gap: 14px; align-items: center;
+    padding: 9px 14px; background: #fff; border-radius: 8px; border: 1.5px solid #e5e5e5;
+    flex-wrap: wrap;
+  }
+  .legend-title { font-size: 9px; font-weight: 800; color: #bbb; letter-spacing: 0.08em; text-transform: uppercase; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #666; }
+
+  /* skills & section titles inside role cards */
+  .tc-section-title {
+    font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #bbb; margin: 10px 0 6px;
+  }
+  .tc-section-title:first-of-type { margin-top: 8px; }
+  .tc-skills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 2px; }
+  .skill {
+    font-size: 10px; color: #555; background: #f2f2f2;
+    border-radius: 4px; padding: 2px 7px; line-height: 1.6;
+  }
+  .skill-purple {
+    background: #eef0ff; color: #7b8ff8;
+  }
+  .tc-focus {
+    font-size: 10px; font-weight: 500; color: #aaa; margin-top: 1px; line-height: 1.3;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-label">Foundever · EMEA Marketing</div>
+<div class="page-heading">Strategic Collaboration & Delivery RACI</div>
+<div class="page-sub">How the strategic layer works cross-functionally — and what the delivery team owns</div>
+
+<!-- ══ STRATEGIC ══ -->
+<div class="section-header">
+  <div class="section-pill pill-strategy">Strategic</div>
+  <div class="section-title">Cross-functional collaboration</div>
+</div>
+<div class="section-sub">Three workstreams where GTM Lead drives alignment across Product, Sales, and Partnerships. These aren't campaigns — they're the decisions that make campaigns worth running.</div>
+
+<!-- WS 1: Product GTM -->
+<div class="workstream">
+  <div class="ws-header">
+    <div class="ws-num">1</div>
+    <div>
+      <div class="ws-title">Product GTM Activation</div>
+      <div class="ws-trigger">Trigger: Product updates an offer — how do we take it from slides to market?</div>
+    </div>
+  </div>
+  <div class="ws-body">
+    <div class="ws-col">
+      <div class="ws-col-title">Who does what</div>
+      <div class="dept-row"><div class="dept-name you">GTM Lead</div><span class="b bAR">A·R</span></div>
+      <div class="act-li">Translates product offer into market opportunity</div>
+      <div class="act-li">Prioritises accounts for activation</div>
+      <div class="act-li">Defines thought leadership angle</div>
+      <div class="act-li">Signs off on activation brief</div>
+      <div style="height:8px"></div>
+      <div class="dept-row"><div class="dept-name">Product</div><span class="b bR">R</span></div>
+      <div class="act-li">Shares offer rationale &amp; differentiation</div>
+      <div class="act-li">Validates market positioning</div>
+      <div style="height:8px"></div>
+      <div class="dept-row"><div class="dept-name">Sales</div><span class="b bC">C</span></div>
+      <div class="act-li">Validates account priority</div>
+      <div class="act-li">Flags where they need the narrative most</div>
+      <div style="height:8px"></div>
+      <div class="dept-row"><div class="dept-name">Solutions Mktg</div><span class="b bC">C</span></div>
+      <div class="act-li">Consulted on messaging (when available)</div>
+      <div class="act-li">Gap: currently too slow — this is the blocker</div>
+    </div>
+    <div class="ws-col">
+      <div class="ws-col-title">Key activities</div>
+      <div class="act-li">Monthly product-marketing sync — GTM Lead attends product reviews</div>
+      <div class="act-li">Translate offer into: target segment, "why now", competitive angle</div>
+      <div class="act-li">Build priority account list from product-defined ICP</div>
+      <div class="act-li">Define thought leadership strategy per offer (not per campaign)</div>
+      <div class="act-li">Gate: is this worth activating? What's the market size?</div>
+      <div class="act-li">Brief delivery team with activation plan</div>
+    </div>
+    <div class="ws-col">
+      <div class="ws-col-title">Deliverables</div>
+      <div class="del-item"><div class="del-icon">📋</div><div><div class="del-text">GTM activation brief per offer</div><div class="del-owner you">Owner: GTM Lead</div></div></div>
+      <div class="del-item"><div class="del-icon">🎯</div><div><div class="del-text">Prioritised account list (with Sales)</div><div class="del-owner you">Owner: GTM Lead + Sales</div></div></div>
+      <div class="del-item"><div class="del-icon">💡</div><div><div class="del-text">Thought leadership calendar per product vertical</div><div class="del-owner you">Owner: GTM Lead</div></div></div>
+      <div class="del-item"><div class="del-icon">✅</div><div><div class="del-text">Go/no-go activation decision + brief to team</div><div class="del-owner you">Owner: GTM Lead</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WS 2: Partnerships Activation -->
+<div class="workstream">
+  <div class="ws-header">
+    <div class="ws-num">2</div>
+    <div>
+      <div class="ws-title">Strategic Partnerships — Activation &amp; Scale</div>
+      <div class="ws-trigger">Trigger: Partner relationship is live — how do we make it real in market? Collateral, account intelligence, landing pages, presentations.</div>
+    </div>
+  </div>
+  <div class="ws-body">
+    <div class="ws-col">
+      <div class="ws-col-title">Who does what</div>
+      <div class="dept-row"><div class="dept-name">Partnerships team</div><span class="b bAR">A·R</span></div>
+      <div class="act-li">Owns the partner relationship &amp; offer definition</div>
+      <div class="act-li">Sets ROI expectations with partner</div>
+      <div class="act-li">Holds partner to activation milestones</div>
+      <div style="height:8px"></div>
+      <div class="dept-row"><div class="dept-name you">GTM Lead</div><span class="b bA">A</span></div>
+      <div class="act-li">Accountable for activation quality &amp; speed</div>
+      <div class="act-li">Briefs team on partner context &amp; target accounts</div>
+      <div class="act-li">Connects ABM account intelligence to partner plays</div>
+      <div style="height:8px"></div>
+      <div class="dept-row"><div class="dept-name">Sales</div><span class="b bC">C</span></div>
+      <div class="act-li">Validates account mapping — right targets?</div>
+      <div class="act-li">Co-sells with active partners</div>
+      <div style="height:8px"></div>
+      <div class="dept-row"><div class="dept-name">Mktg Ops</div><span class="b bR">R</span></div>
+      <div class="act-li">Tracks partner-sourced leads &amp; pipeline</div>
+      <div class="act-li">Builds ROI dashboard per partner</div>
+    </div>
+    <div class="ws-col">
+      <div class="ws-col-title">Key activities</div>
+      <div class="act-li">Company mapping — use ABM data to identify accounts where partner has existing relationships or reach</div>
+      <div class="act-li">Build activation collateral: joint one-pager, co-branded deck, solution brief</div>
+      <div class="act-li">Build partner landing page — clear "why us + partner" narrative for the market</div>
+      <div class="act-li">Arm Sales with presentation assets for partner co-sell conversations</div>
+      <div class="act-li">Define what ROI looks like: leads sourced, pipeline influenced, accounts reached</div>
+      <div class="act-li">Quarterly review with Partnerships team — what's working, what to scale or exit</div>
+    </div>
+    <div class="ws-col">
+      <div class="ws-col-title">Deliverables</div>
+      <div class="del-item"><div class="del-icon">🗺️</div><div><div class="del-text">Account &amp; company mapping per partner (from ABM data)</div><div class="del-owner you">Owner: GTM Lead + ABM Strategist</div></div></div>
+      <div class="del-item"><div class="del-icon">📄</div><div><div class="del-text">Activation collateral — joint one-pager, solution brief, co-branded deck</div><div class="del-owner">Owner: Channel Manager</div></div></div>
+      <div class="del-item"><div class="del-icon">🌐</div><div><div class="del-text">Partner landing page — "why us + partner" in market</div><div class="del-owner">Owner: Channel Manager</div></div></div>
+      <div class="del-item"><div class="del-icon">📊</div><div><div class="del-text">ROI dashboard — leads, pipeline, accounts reached per partner</div><div class="del-owner">Owner: Mktg Ops</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WS 3: Activate vs Scale -->
+<div class="workstream">
+  <div class="ws-header">
+    <div class="ws-num">3</div>
+    <div>
+      <div class="ws-title">Activate vs Scale — Sales-Driven Prioritisation</div>
+      <div class="ws-trigger">Trigger: What is worth building from scratch vs. scaling what already works?</div>
+    </div>
+  </div>
+  <div class="ws-body">
+    <div class="ws-col">
+      <div class="ws-col-title">Who does what</div>
+      <div class="dept-row"><div class="dept-name you">GTM Lead</div><span class="b bAR">A·R</span></div>
+      <div class="act-li">Facilitates prioritisation session with Sales</div>
+      <div class="act-li">Makes the call: activate, scale, or pause</div>
+      <div class="act-li">Briefs delivery team on what's next</div>
+      <div style="height:8px"></div>
+      <div class="dept-row"><div class="dept-name">Sales / VP Revenue</div><span class="b bR">R</span></div>
+      <div class="act-li">Inputs pipeline priority and where they need support most</div>
+      <div class="act-li">Flags verticals with active RFP momentum</div>
+      <div style="height:8px"></div>
+      <div class="dept-row"><div class="dept-name">Mktg Ops</div><span class="b bR">R</span></div>
+      <div class="act-li">Provides performance data on what's already working</div>
+      <div class="act-li">Flags what has enough signal to scale</div>
+    </div>
+    <div class="ws-col">
+      <div class="ws-col-title">Key activities</div>
+      <div class="act-li">Monthly Sales × GTM alignment — what are the top 3 priorities this quarter?</div>
+      <div class="act-li">Review what's already generating leads (e.g. insurance lead gen) — does it scale?</div>
+      <div class="act-li">Map each vertical against: pipeline potential, effort to activate, partner angle</div>
+      <div class="act-li">Decision: Pilot (new), Activate (validated), Scale (proven), Pause (not now)</div>
+      <div class="act-li">Outcome: clear campaign pipeline for delivery team — not a vague list of requests</div>
+    </div>
+    <div class="ws-col">
+      <div class="ws-col-title">Deliverables</div>
+      <div class="del-item"><div class="del-icon">⚡</div><div><div class="del-text">Vertical priority matrix — activate vs scale vs pause</div><div class="del-owner you">Owner: GTM Lead</div></div></div>
+      <div class="del-item"><div class="del-icon">🗓️</div><div><div class="del-text">Quarterly campaign pipeline — what the team works on</div><div class="del-owner you">Owner: GTM Lead</div></div></div>
+      <div class="del-item"><div class="del-icon">📈</div><div><div class="del-text">Solution scaling playbook — take a proven play (e.g. AI offer) further, faster</div><div class="del-owner">Owner: Campaign Strategist</div></div></div>
+      <div class="del-item"><div class="del-icon">🔄</div><div><div class="del-text">Monthly Sales × GTM alignment output</div><div class="del-owner you">Owner: GTM Lead + Sales</div></div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ DELIVERY ══ -->
+<div class="section-header">
+  <div class="section-pill pill-delivery">Delivery</div>
+  <div class="section-title">Team of 5 — roles & deliverables</div>
+</div>
+<div class="section-sub">Execution layer. Strategy comes from above — this team builds and runs it.</div>
+
+<!-- TEAM CARDS -->
+<div class="team-grid">
+
+  <!-- GTM LEAD — full width on top -->
+  <div style="flex-basis:100%; background:#16162a; border-radius:12px; padding:16px 20px; margin-bottom:2px; display:flex; gap:32px; flex-wrap:wrap;">
+    <div style="min-width:160px;">
+      <div style="font-size:9px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#7b8ff8; margin-bottom:4px;">You — GTM Lead</div>
+      <div style="font-size:16px; font-weight:800; color:#fff; margin-bottom:2px;">Head of EMEA GTM</div>
+      <div style="font-size:11px; color:#666; margin-bottom:12px;">Reports to VP Revenue Growth</div>
+      <div style="font-size:9px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#7b8ff8; margin-bottom:6px;">Owns</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>GTM strategy &amp; architecture for EMEA</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>Cross-functional alignment — Product, Solutions, Sales, Partnerships</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>Campaign pipeline decisions — activate, scale, or pause</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>Partnership activation strategy &amp; ROI accountability</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>Team direction, prioritisation &amp; performance</div>
+    </div>
+    <div style="min-width:160px; flex:1;">
+      <div style="font-size:9px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#7b8ff8; margin-bottom:6px;">Skills</div>
+      <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:14px;">
+        <span style="font-size:10px; color:#ccc; background:rgba(255,255,255,.08); border-radius:4px; padding:2px 8px;">GTM strategy &amp; positioning</span>
+        <span style="font-size:10px; color:#ccc; background:rgba(255,255,255,.08); border-radius:4px; padding:2px 8px;">Campaign architecture</span>
+        <span style="font-size:10px; color:#ccc; background:rgba(255,255,255,.08); border-radius:4px; padding:2px 8px;">Cross-functional stakeholder management</span>
+        <span style="font-size:10px; color:#ccc; background:rgba(255,255,255,.08); border-radius:4px; padding:2px 8px;">Partner marketing strategy</span>
+        <span style="font-size:10px; color:#ccc; background:rgba(255,255,255,.08); border-radius:4px; padding:2px 8px;">Market &amp; customer intelligence</span>
+        <span style="font-size:10px; color:#ccc; background:rgba(255,255,255,.08); border-radius:4px; padding:2px 8px;">ABM strategy</span>
+        <span style="font-size:10px; color:#ccc; background:rgba(255,255,255,.08); border-radius:4px; padding:2px 8px;">Commercial &amp; pipeline thinking</span>
+        <span style="font-size:10px; color:#ccc; background:rgba(255,255,255,.08); border-radius:4px; padding:2px 8px;">Team leadership</span>
+      </div>
+      <div style="font-size:9px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#7b8ff8; margin-bottom:6px;">Deliverables</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>GTM activation brief per solution offer</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>Quarterly campaign pipeline — what the team works on</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>Solution priority matrix — activate vs scale vs pause</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>Partner activation brief &amp; account mapping</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>Monthly Sales × GTM alignment output</div>
+      <div style="font-size:11px; color:#ccc; padding-left:10px; position:relative; line-height:1.5; margin-bottom:4px;"><span style="position:absolute;left:0;color:#7b8ff8;">·</span>Team performance reviews &amp; direction</div>
+    </div>
+  </div>
+
+
+
+  <div class="team-card">
+    <div class="tc-num">Role 01</div>
+    <div class="tc-title">Campaign Strategist</div>
+    <div class="tc-section-title">Owns</div>
+    <div class="tc-del-li">Scaling proven solution plays across markets &amp; accounts</div>
+    <div class="tc-del-li">Campaign performance intelligence — what to scale vs pause</div>
+    <div class="tc-del-li">The brief from GTM strategy to channel execution</div>
+    <div class="tc-section-title">Skills</div>
+    <div class="tc-skills">
+      <span class="skill">Campaign planning</span>
+      <span class="skill">Solution GTM</span>
+      <span class="skill">Market analysis</span>
+      <span class="skill">Performance analysis</span>
+      <span class="skill">Localisation strategy</span>
+      <span class="skill">Brief writing</span>
+    </div>
+    <div class="tc-section-title">Deliverables</div>
+    <div class="tc-del-li">Solution scaling playbooks (Customer Care, AI, Acquisition)</div>
+    <div class="tc-del-li">Localisation briefs per market</div>
+    <div class="tc-del-li">Campaign performance reports — scale vs pause</div>
+    <div class="tc-del-li">Quarterly campaign pipeline input to GTM Lead</div>
+  </div>
+
+  <div class="team-card">
+    <div class="tc-num">Role 02</div>
+    <div class="tc-title">Channel Manager #1<div class="tc-focus">Paid &amp; Digital</div></div>
+    <div class="tc-section-title">Owns</div>
+    <div class="tc-del-li">All paid media channels — LinkedIn, Google, display</div>
+    <div class="tc-del-li">Digital campaign builds and asset production</div>
+    <div class="tc-del-li">Channel performance, budget tracking &amp; optimisation</div>
+    <div class="tc-section-title">Skills</div>
+    <div class="tc-skills">
+      <span class="skill">LinkedIn &amp; paid social</span>
+      <span class="skill">PPC &amp; Google Ads</span>
+      <span class="skill">Landing page optimisation</span>
+      <span class="skill">Creative briefing</span>
+      <span class="skill">A/B testing</span>
+    </div>
+    <div class="tc-section-title">Deliverables</div>
+    <div class="tc-del-li">Paid media plans &amp; budget tracking</div>
+    <div class="tc-del-li">Campaign builds — landing pages, ads, creative assets</div>
+    <div class="tc-del-li">A/B test results &amp; optimisation recommendations</div>
+    <div class="tc-del-li">Channel performance reports</div>
+  </div>
+
+  <div class="team-card">
+    <div class="tc-num">Role 03</div>
+    <div class="tc-title">Channel Manager #2<div class="tc-focus">Email, Events &amp; Nurture</div></div>
+    <div class="tc-section-title">Owns</div>
+    <div class="tc-del-li">Email, nurture &amp; SDR enablement sequences</div>
+    <div class="tc-del-li">Event and webinar coordination</div>
+    <div class="tc-del-li">Market-level campaign adaptation per region</div>
+    <div class="tc-section-title">Skills</div>
+    <div class="tc-skills">
+      <span class="skill">Email marketing</span>
+      <span class="skill">Marketing automation</span>
+      <span class="skill">SDR enablement</span>
+      <span class="skill">Event coordination</span>
+      <span class="skill">Content distribution</span>
+    </div>
+    <div class="tc-section-title">Deliverables</div>
+    <div class="tc-del-li">Email nurture &amp; SDR support sequences</div>
+    <div class="tc-del-li">Event &amp; webinar briefs and execution</div>
+    <div class="tc-del-li">Market-adapted campaign assets</div>
+    <div class="tc-del-li">Engagement &amp; open rate reports</div>
+  </div>
+
+  <div class="team-card" style="border-color:#7b8ff8; background:#f9f9ff;">
+    <div class="tc-num" style="color:#7b8ff8;">Role 04</div>
+    <div class="tc-title">ABM Strategist</div>
+    <div class="tc-section-title">Owns</div>
+    <div class="tc-del-li">1:1 account marketing for priority accounts</div>
+    <div class="tc-del-li">Sales &amp; inside sales communication loop</div>
+    <div class="tc-del-li">Account intelligence, engagement tracking &amp; health</div>
+    <div class="tc-section-title">Skills</div>
+    <div class="tc-skills">
+      <span class="skill skill-purple">Account-based marketing</span>
+      <span class="skill skill-purple">Sales alignment</span>
+      <span class="skill skill-purple">1:1 content creation</span>
+      <span class="skill skill-purple">Intent &amp; CRM data</span>
+      <span class="skill skill-purple">Buying group mapping</span>
+    </div>
+    <div class="tc-section-title">Deliverables</div>
+    <div class="tc-del-li">Account-specific content packages per key account</div>
+    <div class="tc-del-li">Weekly sales &amp; inside sales alignment notes</div>
+    <div class="tc-del-li">Buying group maps per priority account</div>
+    <div class="tc-del-li">Account engagement cadence &amp; health reports</div>
+  </div>
+
+  <div class="team-card">
+    <div class="tc-num">Role 05</div>
+    <div class="tc-title">Marketing Ops</div>
+    <div class="tc-section-title">Owns</div>
+    <div class="tc-del-li">Campaign infrastructure &amp; tech stack</div>
+    <div class="tc-del-li">Performance reporting, attribution &amp; dashboards</div>
+    <div class="tc-del-li">Data hygiene, workflow integrity &amp; QA</div>
+    <div class="tc-section-title">Skills</div>
+    <div class="tc-skills">
+      <span class="skill">CRM &amp; automation (HubSpot / Salesforce)</span>
+      <span class="skill">Attribution modelling</span>
+      <span class="skill">Data hygiene</span>
+      <span class="skill">Workflow design</span>
+      <span class="skill">Reporting &amp; dashboards</span>
+    </div>
+    <div class="tc-section-title">Deliverables</div>
+    <div class="tc-del-li">Campaign tracking &amp; attribution setup</div>
+    <div class="tc-del-li">Performance dashboard (always live)</div>
+    <div class="tc-del-li">ABM foundation — target account lists maintained</div>
+    <div class="tc-del-li">Workflow documentation &amp; QA</div>
+  </div>
+
+</div>
+
+<!-- DELIVERY RACI -->
+<table>
+  <thead>
+    <tr>
+      <th style="text-align:left;">Delivery activity</th>
+      <th class="you-col">GTM Lead<br><span style="font-size:8px;font-weight:400;opacity:.6">(strategic brief)</span></th>
+      <th>Campaign<br>Strategist</th>
+      <th>Channel<br>Mgr ×2</th>
+      <th>ABM<br>Strategist</th>
+      <th>Mktg<br>Ops</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <tr class="section-row"><td colspan="6">Scaling solution plays</td></tr>
+    <tr class="act-row">
+      <td>Solution scaling playbook (e.g. Customer Care, AI &amp; Automation → new accounts &amp; markets)</td>
+      <td><span class="badge A">A</span></td>
+      <td><span class="badge AR">A·R</span></td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+    </tr>
+    <tr class="act-row">
+      <td>Localisation brief — adapt solution play per market</td>
+      <td><span class="badge A">A</span></td>
+      <td><span class="badge R">R</span></td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+    </tr>
+    <tr class="act-row">
+      <td>Campaign performance analysis — which solution plays to scale vs pause</td>
+      <td><span class="badge A">A</span></td>
+      <td><span class="badge R">R</span></td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge R">R</span></td>
+    </tr>
+
+    <tr class="section-row"><td colspan="6">Campaign implementation</td></tr>
+    <tr class="act-row">
+      <td>Campaign build — landing pages, assets, creative</td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge AR">A·R</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge C">C</span></td>
+    </tr>
+    <tr class="act-row">
+      <td>Paid social &amp; PPC execution</td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge AR">A·R</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge C">C</span></td>
+    </tr>
+    <tr class="act-row">
+      <td>Email nurture &amp; SDR support sequences</td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge AR">A·R</span></td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge C">C</span></td>
+    </tr>
+    <tr class="act-row">
+      <td>Events &amp; webinar execution</td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge AR">A·R</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+    </tr>
+
+    <tr class="section-row"><td colspan="6">ABM & key account marketing</td></tr>
+    <tr class="act-row">
+      <td>1:1 account content for priority accounts</td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge AR">A·R</span></td>
+      <td><span class="badge I">I</span></td>
+    </tr>
+    <tr class="act-row">
+      <td>Sales &amp; inside sales alignment cadence</td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge AR">A·R</span></td>
+      <td><span class="badge I">I</span></td>
+    </tr>
+    <tr class="act-row">
+      <td>Buying group mapping &amp; account health tracking</td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge R">R</span></td>
+      <td><span class="badge AR">A·R</span></td>
+    </tr>
+
+    <tr class="section-row"><td colspan="6">Infrastructure & performance</td></tr>
+    <tr class="act-row">
+      <td>Campaign infrastructure — CRM, automation, tracking setup</td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge AR">A·R</span></td>
+    </tr>
+    <tr class="act-row">
+      <td>ABM foundation — target accounts always live</td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge AR">A·R</span></td>
+    </tr>
+    <tr class="act-row">
+      <td>Performance dashboard &amp; attribution reporting</td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge C">C</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge I">I</span></td>
+      <td><span class="badge AR">A·R</span></td>
+    </tr>
+
+  </tbody>
+</table>
+
+<div class="legend">
+  <span class="legend-title">Key</span>
+  <div class="legend-item"><span class="badge AR">A·R</span> Accountable &amp; Responsible</div>
+  <div class="legend-item"><span class="badge A">A</span> Accountable — owns outcome</div>
+  <div class="legend-item"><span class="badge R">R</span> Responsible — does the work</div>
+  <div class="legend-item"><span class="badge C">C</span> Consulted</div>
+  <div class="legend-item"><span class="badge I">I</span> Informed</div>
+</div>
+
+</body>
+</html>
